@@ -1,0 +1,116 @@
+<soho-icons-new></soho-icons-new>
+<soho-icons-empty-new></soho-icons-empty-new>
+
+<div soho-busyindicator [activated]="isBusy" [blockUI]="true" [displayDelay]="0">
+
+   <div class="row card top-padding">
+      <div class="form-responsive row">
+         <div class="twelve columns">
+            <h1>CUS204 - M3 Employee Connect WC</h1>
+            <p>Link users to Work Centers to control visibility in MOS101</p>
+         </div>
+      </div>
+
+      <!-- Employee Work Center Form -->
+      <div class="form-responsive row top-padding">
+         <div class="six columns">
+            <div class="field">
+               <label for="employee-id">Employee ID</label>
+               <select id="employee-id" soho-dropdown [(ngModel)]="selectedEmployeeId"
+                  (ngModelChange)="onEmployeeChange()">
+                  <option value="">Select Employee</option>
+                  <option *ngFor="let emp of employees" [value]="emp.employeeId">{{emp.employeeId}} -
+                     {{emp.employeeName}}</option>
+               </select>
+            </div>
+         </div>
+         <div class="six columns">
+            <div class="field">
+               <label for="employee-name">Employee Name</label>
+               <input id="employee-name" [(ngModel)]="selectedEmployeeName" readonly />
+            </div>
+         </div>
+      </div>
+
+      <div class="form-responsive row">
+         <div class="six columns">
+            <div class="field">
+               <label for="work-center">Work Center</label>
+               <select id="work-center" soho-dropdown [(ngModel)]="selectedWorkCenter" [disabled]="connectToAllWCs">
+                  <option value="">Select Work Center</option>
+                  <option *ngFor="let wc of workCenters" [value]="wc.workCenter">{{wc.workCenter}} - {{wc.description}}
+                  </option>
+               </select>
+            </div>
+         </div>
+         <div class="six columns">
+            <div class="field">
+               <div class="checkbox">
+                  <input type="checkbox" id="connect-all-wc" soho-checkbox [(ngModel)]="connectToAllWCs"
+                     (ngModelChange)="onConnectToAllChange()" />
+                  <label for="connect-all-wc">Connect to All Work Centers</label>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <div class="form-responsive row">
+         <div class="twelve columns">
+            <button soho-button="primary" (click)="addEmployeeWorkCenter()">Add Connection</button>
+            <!--<button soho-button="secondary" (click)="clearForm()">Clear</button>-->
+            <!--<button soho-button="tertiary" (click)="testEmployeeAPI()">Test Employee API</button>
+            <button soho-button="tertiary" (click)="testWorkCenterAPI()">Test Work Center API</button>-->
+         </div>
+      </div>
+   </div>
+
+   <!-- Employee Work Center List -->
+   <div class="row card top-padding">
+      <div class="twelve columns">
+         <h2>Employee Work Center Connections</h2>
+         <div class="form-responsive row">
+            <div class="six columns">
+               <div class="field">
+                  <label for="filter-text">Filter</label>
+                  <input id="filter-text" [(ngModel)]="filterText" (ngModelChange)="onFilterChange()" placeholder="Search by Employee ID, Name, or Work Center" />
+               </div>
+            </div>
+            <div class="six columns">
+               <button soho-button="destructive" (click)="deleteSelectedConnections()"
+                  [disabled]="selectedConnections.length === 0">Delete Selected ({{selectedConnections.length}})</button>
+               <button soho-button="destructive" (click)="deleteFilteredConnections()"
+                  [disabled]="filteredEmployeeWorkCenters.length === 0">Delete Filtered ({{filteredEmployeeWorkCenters.length}})</button>
+               <button soho-button="destructive" (click)="deleteAllConnections()"
+                  [disabled]="employeeWorkCenters.length === 0">Delete All Connections</button>
+            </div>
+         </div>
+         <table class="table">
+            <thead>
+               <tr>
+                  <th>
+                     <input type="checkbox" [ngModel]="selectAll" (ngModelChange)="onSelectAll($event)" />
+                     Select
+                  </th>
+                  <th>Employee ID</th>
+                  <th>Employee Name</th>
+                  <th>Work Center</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr *ngFor="let item of filteredEmployeeWorkCenters; let i = index" [class.selected-row]="isSelected(item)">
+                  <td>
+                     <input type="checkbox" [ngModel]="isSelected(item)"
+                        (ngModelChange)="onRowSelect(item, $event)" />
+                  </td>
+                  <td>{{item.employeeId}}</td>
+                  <td>{{item.employeeName}}</td>
+                  <td>{{item.workCenter}}</td>
+               </tr>
+               <tr *ngIf="filteredEmployeeWorkCenters.length === 0">
+                  <td colspan="4" class="text-center">No employee work center connections found</td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+   </div>
+</div>
