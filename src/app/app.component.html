@@ -69,19 +69,22 @@
       <div class="twelve columns">
          <h2>Employee Work Center Connections</h2>
          <div class="form-responsive row">
-            <div class="six columns">
+            <div class="four columns">
                <div class="field">
                   <label for="filter-text">Filter</label>
-                  <input id="filter-text" [(ngModel)]="filterText" (ngModelChange)="onFilterChange()" placeholder="Search by Employee ID, Name, or Work Center" />
+                  <input id="filter-text" [(ngModel)]="filterText" (ngModelChange)="onFilterChange()"
+                     placeholder="Search by Employee ID, Name, or Work Center" />
                </div>
             </div>
-            <div class="six columns">
-               <button soho-button="destructive" (click)="deleteSelectedConnections()"
-                  [disabled]="selectedConnections.length === 0">Delete Selected ({{selectedConnections.length}})</button>
-               <button soho-button="destructive" (click)="deleteFilteredConnections()"
-                  [disabled]="filteredEmployeeWorkCenters.length === 0">Delete Filtered ({{filteredEmployeeWorkCenters.length}})</button>
-               <button soho-button="destructive" (click)="deleteAllConnections()"
-                  [disabled]="employeeWorkCenters.length === 0">Delete All Connections</button>
+            <div class="eight columns">
+               <button soho-button="primary" (click)="deleteSelectedConnections()"
+                  [disabled]="selectedConnections.length === 0">Delete Selected
+                  ({{selectedConnections.length}})</button>
+               <button soho-button="primary" (click)="deleteFilteredConnections()"
+                  [disabled]="filteredEmployeeWorkCenters.length === 0">Delete Filtered
+                  ({{filteredEmployeeWorkCenters.length}})</button>
+               <!-- <button soho-button="primary" (click)="deleteAllConnections()"
+                  [disabled]="employeeWorkCenters.length === 0">Delete All Connections</button> -->
             </div>
          </div>
          <table class="table">
@@ -97,10 +100,10 @@
                </tr>
             </thead>
             <tbody>
-               <tr *ngFor="let item of filteredEmployeeWorkCenters; let i = index" [class.selected-row]="isSelected(item)">
+               <tr *ngFor="let item of filteredEmployeeWorkCenters; let i = index"
+                  [class.selected-row]="isSelected(item)">
                   <td>
-                     <input type="checkbox" [ngModel]="isSelected(item)"
-                        (ngModelChange)="onRowSelect(item, $event)" />
+                     <input type="checkbox" [ngModel]="isSelected(item)" (ngModelChange)="onRowSelect(item, $event)" />
                   </td>
                   <td>{{item.employeeId}}</td>
                   <td>{{item.employeeName}}</td>

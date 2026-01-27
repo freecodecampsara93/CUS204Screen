@@ -3,6 +3,7 @@ import { CoreBase, IUserContext } from '@infor-up/m3-odin';
 import { UserService } from '@infor-up/m3-odin-angular';
 import { Cus204Service } from './cus204.service';
 import { ToastService } from './toast.service';
+import { SohoMessageService } from 'ids-enterprise-ng';
 
 interface Employee {
    employeeId: string;
@@ -47,11 +48,12 @@ export class AppComponent extends CoreBase implements OnInit {
 
    // Filter
    filterText = '';
-   
+
    // Select All
    selectAll = false;
+   title: any;
 
-   constructor(private cus204Service: Cus204Service, private userService: UserService, private toastService: ToastService) {
+   constructor(private cus204Service: Cus204Service, private userService: UserService, private toastService: ToastService, private messageService: SohoMessageService) {
       super('AppComponent');
    }
 
@@ -315,7 +317,24 @@ export class AppComponent extends CoreBase implements OnInit {
       return this.selectedConnections.some(c => c.id === item.id);
    }
 
+   private handlemessage(message: string) {
+      const buttons = [{ text: 'Ok', click: (e, modal) => { modal.close(); } }];
+      this.messageService.alert()
+         .title('Notification message.')
+         .message(message)
+         .buttons(buttons)
+         .open();
+   }
+
    deleteSelectedConnections(): void {
+      const buttons = [{ text: 'Ok', click: (e, modal) => { modal.close(); this.deleteSelectedConnectionsOk(); } }, { text: 'Cancel', click: (e, modal) => { modal.close(); } }];
+      this.messageService.alert()
+         .title('Notification message.')
+         .message("Are you sure you want to delete the selected connections?")
+         .buttons(buttons)
+         .open();
+   }
+   deleteSelectedConnectionsOk(): void {
       if (this.selectedConnections.length === 0) {
          return;
       }
@@ -353,6 +372,15 @@ export class AppComponent extends CoreBase implements OnInit {
    }
 
    deleteFilteredConnections(): void {
+
+      const buttons = [{ text: 'Ok', click: (e, modal) => { modal.close(); this.deleteFilteredConnectionsOk(); } }, { text: 'Cancel', click: (e, modal) => { modal.close(); } }];
+      this.messageService.alert()
+         .title('Notification message.')
+         .message("Are you sure you want to delete the filtered connections?")
+         .buttons(buttons)
+         .open();
+   }
+   deleteFilteredConnectionsOk(): void {
       if (this.filteredEmployeeWorkCenters.length === 0) {
          return;
       }
@@ -390,6 +418,15 @@ export class AppComponent extends CoreBase implements OnInit {
    }
 
    deleteAllConnections(): void {
+
+      const buttons = [{ text: 'Ok', click: (e, modal) => { modal.close(); this.deleteAllConnectionsok(); } }, { text: 'Cancel', click: (e, modal) => { modal.close(); } }];
+      this.messageService.alert()
+         .title('Notification message.')
+         .message("Are you sure you want to delete the All connections?")
+         .buttons(buttons)
+         .open();
+   }
+   deleteAllConnectionsok(): void {
       if (this.employeeWorkCenters.length === 0) {
          return;
       }
